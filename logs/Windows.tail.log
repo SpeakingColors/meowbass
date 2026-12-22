@@ -1,14 +1,14 @@
 -- Building for: Visual Studio 18 2026
--- The C compiler identification is MSVC 19.51.36260.0
--- The CXX compiler identification is MSVC 19.51.36260.0
+-- The C compiler identification is MSVC 19.52.37032.0
+-- The CXX compiler identification is MSVC 19.52.37032.0
 -- Detecting C compiler ABI info
 -- Detecting C compiler ABI info - done
--- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe - skipped
+-- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
 -- Detecting C compile features
 -- Detecting C compile features - done
 -- Detecting CXX compiler ABI info
 -- Detecting CXX compiler ABI info - done
--- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe - skipped
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
 -- Detecting CXX compile features
 -- Detecting CXX compile features - done
 -- Configuring juceaide
@@ -25,8 +25,8 @@ Call Stack (most recent call first):
   CMakeLists.txt:11 (juce_add_plugin)
 
 
--- Configuring done (128.2s)
--- Generating done (0.2s)
+-- Configuring done (126.1s)
+-- Generating done (0.1s)
 CMake Warning (unused-cli):
   Manually-specified variables were not used by the project:
 
@@ -34,7 +34,7 @@ CMake Warning (unused-cli):
 
 
 -- Build files have been written to: D:/a/meowbass/meowbass/build
-MSBuild version 18.11.1-1.26513.3+940033be3 for .NET Framework
+MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
 
   Checking File Globs
   1>Checking Build System
@@ -42,16 +42,16 @@ MSBuild version 18.11.1-1.26513.3+940033be3 for .NET Framework
   Building Custom Rule D:/a/meowbass/meowbass/CMakeLists.txt
   Building VST3 manifest helper for Meowbass
   Meowbass_rc_lib.vcxproj -> D:\a\meowbass\meowbass\build\Meowbass_rc_lib.dir\Release\Meowbass_rc_lib.lib
-  -- The CXX compiler identification is MSVC 19.51.36260.0
+  -- The CXX compiler identification is MSVC 19.52.37032.0
   -- Detecting CXX compiler ABI info
   -- Detecting CXX compiler ABI info - done
-  -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe - skipped
+  -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
   -- Detecting CXX compile features
   -- Detecting CXX compile features - done
-  -- Configuring done (2.1s)
+  -- Configuring done (1.8s)
   -- Generating done (0.0s)
   -- Build files have been written to: D:/a/meowbass/meowbass/build/vst3_helpers/Meowbass
-  MSBuild version 18.11.1-1.26513.3+940033be3 for .NET Framework
+  MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
   
     1>Checking Build System
     Building Custom Rule D:/a/meowbass/meowbass/build/_deps/juce-src/extras/Build/CMake/juce_vst3_helper/CMakeLists.txt
@@ -81,12 +81,12 @@ MSBuild version 18.11.1-1.26513.3+940033be3 for .NET Framework
   Plugins.cpp
   MeowBass.cpp
 D:\a\meowbass\meowbass\src\bass\MeowBass.h(24,36): warning C4458: declaration of 'fs' hides class member [D:\a\meowbass\meowbass\build\Meowbass.vcxproj]
-  (compiling source file '../src/Plugins.cpp')
+  (compiling source file '../src/bass/MeowBass.cpp')
       D:\a\meowbass\meowbass\src\common\FxBase.h(85,12):
       see declaration of 'catfx::FxBase::fs'
   
 D:\a\meowbass\meowbass\src\bass\MeowBass.h(24,36): warning C4458: declaration of 'fs' hides class member [D:\a\meowbass\meowbass\build\Meowbass.vcxproj]
-  (compiling source file '../src/bass/MeowBass.cpp')
+  (compiling source file '../src/Plugins.cpp')
       D:\a\meowbass\meowbass\src\common\FxBase.h(85,12):
       see declaration of 'catfx::FxBase::fs'
   
@@ -132,8 +132,8 @@ D:\a\meowbass\meowbass\src\common\FxEditor.cpp(257,37): warning C4996: 'getenv':
   juce_audio_plugin_client_AAX_utils.cpp
   juce_audio_plugin_client_ARA.cpp
   juce_audio_plugin_client_LV2.cpp
-  juce_audio_plugin_client_Unity.cpp
   juce_audio_plugin_client_Standalone.cpp
+  juce_audio_plugin_client_Unity.cpp
   juce_audio_plugin_client_VST2.cpp
   juce_audio_plugin_client_VST3.cpp
   Meowbass_Standalone.vcxproj -> D:\a\meowbass\meowbass\build\Meowbass_artefacts\Release\Standalone\Meowbass.exe
