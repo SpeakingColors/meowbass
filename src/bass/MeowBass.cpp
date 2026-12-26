@@ -122,7 +122,7 @@ void MeowBass::paintPanel(int idx, juce::Graphics& g, juce::Rectangle<float> r)
         }
         g.setColour(blue()); g.strokePath(blue_, juce::PathStrokeType(2.f));
         g.setColour(accent()); g.strokePath(orange_, juce::PathStrokeType(2.f));
-        g.setFont(juce::FontOptions(11.f));
+        g.setFont(theme::font(11.f));
         g.setColour(blue()); g.drawText("original bass " + juce::String(origDb, 1) + " dB", (int) r.getX() + 4, (int) r.getY() + 1, 150, 12, juce::Justification::left);
         g.setColour(accent()); g.drawText("harmonics " + juce::String(harmDb, 1) + " dB", (int) r.getX() + 4, (int) r.getY() + 1, (int) r.getWidth() - 8, 12, juce::Justification::right);
         const float lv = juce::Decibels::gainToDecibels(lowLevel.load(), -60.f), hv = juce::Decibels::gainToDecibels(harmLevel.load(), -60.f);
@@ -152,7 +152,7 @@ void MeowBass::paintPanel(int idx, juce::Graphics& g, juce::Rectangle<float> r)
         }
         g.setColour(blue().withAlpha(0.8f)); g.strokePath(in, juce::PathStrokeType(1.5f));
         g.setColour(accent()); g.strokePath(out, juce::PathStrokeType(2.5f));
-        g.setFont(juce::FontOptions(11.f));
+        g.setFont(theme::font(11.f));
         g.setColour(blue()); g.drawText("bass", (int) r.getX() + 4, (int) r.getY() + 1, 40, 12, juce::Justification::left);
         g.setColour(accent()); g.drawText("harmonics", (int) r.getX() + 4, (int) r.getY() + 1, (int) r.getWidth() - 8, 12, juce::Justification::right);
         g.setColour(accent()); g.drawText("even " + juce::String((int) std::round((1.f - odd) * 100.f)) + "%", p.toNearestInt().withY((int) p.getBottom() + 1).withHeight(12), juce::Justification::left);
@@ -165,7 +165,7 @@ void MeowBass::paintPanel(int idx, juce::Graphics& g, juce::Rectangle<float> r)
         g.setColour(bg().brighter(0.04f)); g.fillRect(p);
         dbAxis(g, p, -48.f, 0.f, 12.f);
         for (float v : { -48.f, -36.f, -24.f, -12.f, 0.f })
-        { const float x = p.getX() + (v + 48.f) / 48.f * p.getWidth(); g.setColour(grid()); g.drawVerticalLine((int) x, p.getY(), p.getBottom()); g.setColour(green()); g.setFont(juce::FontOptions(10.f)); g.drawText(juce::String((int) v), (int) x - 14, (int) p.getBottom() + 1, 28, 11, juce::Justification::centred); }
+        { const float x = p.getX() + (v + 48.f) / 48.f * p.getWidth(); g.setColour(grid()); g.drawVerticalLine((int) x, p.getY(), p.getBottom()); g.setColour(green()); g.setFont(theme::font(9.5f)); g.drawText(juce::String((int) v), (int) x - 14, (int) p.getBottom() + 1, 28, 11, juce::Justification::centred); }
         const float dn = juce::jlimit(-100.f, 100.f, dyn) * 0.01f, ex = dn >= 0.f ? dn * 3.f : dn * 1.5f;
         auto gainDb = [&](float levelDb) { const float lin = juce::Decibels::decibelsToGain(levelDb); return 20.f * std::log10(juce::jlimit(1e-3f, ex > 0.f ? 24.f : 30.f, std::pow(std::max(lin, 0.003f) / (ex > 0.f ? 0.3f : 0.25f), ex * (ex >= 0.f ? 1.5f : 2.f)))); };
         auto Y = [&](float db) { return p.getBottom() - (juce::jlimit(-48.f, 0.f, db) + 48.f) / 48.f * p.getHeight(); };   // output level axis
@@ -176,7 +176,7 @@ void MeowBass::paintPanel(int idx, juce::Graphics& g, juce::Rectangle<float> r)
         g.setColour(accent()); g.strokePath(c, juce::PathStrokeType(2.f));
         const float lv = juce::jlimit(-48.f, 0.f, juce::Decibels::gainToDecibels(lowLevel.load(), -60.f));
         g.setColour(juce::Colours::white); g.fillEllipse(p.getX() + (lv + 48.f) / 48.f * p.getWidth() - 3.f, Y(outDb(lv)) - 3.f, 6.f, 6.f);
-        g.setColour(green()); g.setFont(juce::FontOptions(11.f));
+        g.setColour(green()); g.setFont(theme::font(11.f));
         g.drawText("harmonics out vs bass in", (int) r.getX() + 4, (int) r.getY() + 1, (int) r.getWidth(), 12, juce::Justification::left);
         g.setColour(accent()); g.drawText(juce::String("dyn ") + (dyn > 0.f ? "+" : "") + juce::String((int) std::round(dyn)) + (dyn == 0.f ? " (off)" : "") + "  " + juce::String((int) resp) + " ms", p.toNearestInt().withTrimmedTop(2).withHeight(12).withTrimmedRight(4), juce::Justification::right);
     }
